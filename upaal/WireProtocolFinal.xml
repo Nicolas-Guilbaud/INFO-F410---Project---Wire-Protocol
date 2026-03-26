@@ -801,133 +801,162 @@ bool SL;
 			<label kind="invariant" x="-382" y="-2660">x&lt;=1</label>
 		</location>
 		<location id="id155" x="-331" y="-2584">
-			<name x="-314" y="-2592">NextBit</name>
+			<name x="-357" y="-2558">NextBit</name>
 		</location>
-		<location id="id156" x="-526" y="-2525">
+		<location id="id156" x="-442" y="-2414">
+			<name x="-535" y="-2456">S1StartFrame</name>
 			<urgent/>
 		</location>
-		<location id="id157" x="-620" y="-2457">
-			<label kind="invariant" x="-603" y="-2465">x&lt;=1</label>
-		</location>
-		<location id="id158" x="-620" y="-2389">
-			<label kind="invariant" x="-630" y="-2372">x&lt;=2</label>
-		</location>
-		<location id="id159" x="-458" y="-2457">
+		<location id="id157" x="-425" y="-2286">
 			<urgent/>
 		</location>
-		<location id="id160" x="-458" y="-2389">
-			<label kind="invariant" x="-441" y="-2397">x&lt;=1</label>
+		<location id="id158" x="-569" y="-2286">
+			<name x="-612" y="-2252">S1MidFrame</name>
+			<label kind="invariant" x="-586" y="-2269">x&lt;=1</label>
 		</location>
-		<location id="id161" x="-458" y="-2312">
-			<name x="-425" y="-2320">S1WaitEndOfFrame</name>
-			<label kind="invariant" x="-468" y="-2295">x&lt;=2</label>
+		<location id="id159" x="-739" y="-2286">
+			<name x="-790" y="-2252">S1WaitEndOfFrame</name>
+			<label kind="invariant" x="-749" y="-2269">x&lt;=2</label>
 		</location>
-		<location id="id162" x="-510" y="-2643">
+		<location id="id160" x="-510" y="-2643">
 			<urgent/>
 		</location>
-		<location id="id163" x="-629" y="-2643">
+		<location id="id161" x="-629" y="-2643">
 			<label kind="invariant" x="-680" y="-2660">x&lt;=5</label>
 		</location>
-		<location id="id164" x="-629" y="-2592">
+		<location id="id162" x="-629" y="-2592">
 			<urgent/>
 		</location>
+		<location id="id163" x="-195" y="-2397">
+			<name x="-331" y="-2422">S0StartFrame</name>
+		</location>
+		<location id="id164" x="-204" y="-2278">
+		</location>
+		<location id="id165" x="-59" y="-2278">
+			<name x="-110" y="-2269">S0MidFrame</name>
+			<label kind="invariant" x="-85" y="-2252">x &lt;= 1</label>
+		</location>
+		<location id="id166" x="-68" y="-2558">
+			<name x="-161" y="-2609">S0WaitEndOfFrame</name>
+			<label kind="invariant" x="-102" y="-2592">x &lt;= 2</label>
+		</location>
 		<init ref="id152"/>
-		<transition id="id165">
+		<transition id="id167">
+			<source ref="id166"/>
+			<target ref="id155"/>
+			<label kind="guard" x="-246" y="-2601">x == 2</label>
+			<label kind="assignment" x="-238" y="-2575">x=0</label>
+		</transition>
+		<transition id="id168">
+			<source ref="id165"/>
+			<target ref="id166"/>
+			<label kind="guard" x="-63" y="-2452">x == 1</label>
+			<label kind="synchronisation" x="-63" y="-2435">D!</label>
+			<label kind="assignment" x="-63" y="-2418">SL=0</label>
+		</transition>
+		<transition id="id169">
+			<source ref="id164"/>
+			<target ref="id165"/>
+			<label kind="synchronisation" x="-186" y="-2295">U!</label>
+			<label kind="assignment" x="-186" y="-2278">SL=1</label>
+		</transition>
+		<transition id="id170">
 			<source ref="id163"/>
+			<target ref="id165"/>
+			<label kind="guard" x="-153" y="-2388">SL==1</label>
+		</transition>
+		<transition id="id171">
+			<source ref="id163"/>
+			<target ref="id164"/>
+			<label kind="guard" x="-246" y="-2363">SL==0</label>
+		</transition>
+		<transition id="id172">
+			<source ref="id155"/>
+			<target ref="id163"/>
+			<label kind="synchronisation" x="-246" y="-2516">S0?</label>
+			<label kind="assignment" x="-246" y="-2499">bitsent=0</label>
+		</transition>
+		<transition id="id173">
+			<source ref="id156"/>
+			<target ref="id158"/>
+			<label kind="guard" x="-551" y="-2384">SL == 0</label>
+		</transition>
+		<transition id="id174">
+			<source ref="id161"/>
 			<target ref="id152"/>
 			<label kind="guard" x="-561" y="-2788">x==5</label>
 			<nail x="-578" y="-2754"/>
 		</transition>
-		<transition id="id166">
-			<source ref="id164"/>
-			<target ref="id163"/>
+		<transition id="id175">
+			<source ref="id162"/>
+			<target ref="id161"/>
 			<label kind="synchronisation" x="-722" y="-2609">D!</label>
 			<label kind="assignment" x="-705" y="-2592">SL=0,
 x=0</label>
 			<nail x="-705" y="-2601"/>
 		</transition>
-		<transition id="id167">
-			<source ref="id162"/>
-			<target ref="id164"/>
+		<transition id="id176">
+			<source ref="id160"/>
+			<target ref="id162"/>
 			<label kind="guard" x="-586" y="-2609">SL==1</label>
 		</transition>
-		<transition id="id168">
-			<source ref="id162"/>
-			<target ref="id163"/>
+		<transition id="id177">
+			<source ref="id160"/>
+			<target ref="id161"/>
 			<label kind="guard" x="-586" y="-2669">SL==0</label>
 			<label kind="assignment" x="-611" y="-2643">x=0</label>
 		</transition>
-		<transition id="id169">
+		<transition id="id178">
 			<source ref="id155"/>
-			<target ref="id162"/>
+			<target ref="id160"/>
 			<label kind="synchronisation" x="-476" y="-2626">EC?</label>
 		</transition>
-		<transition id="id170">
-			<source ref="id158"/>
-			<target ref="id155"/>
-			<label kind="guard" x="-679" y="-2491">x==2</label>
-			<label kind="assignment" x="-705" y="-2465">x=0</label>
-			<nail x="-705" y="-2491"/>
-			<nail x="-526" y="-2550"/>
-		</transition>
-		<transition id="id171">
-			<source ref="id161"/>
-			<target ref="id155"/>
-			<label kind="guard" x="-790" y="-2338">x==2</label>
-			<label kind="assignment" x="-790" y="-2312">x=0</label>
-			<nail x="-748" y="-2287"/>
-			<nail x="-782" y="-2542"/>
-		</transition>
-		<transition id="id172">
-			<source ref="id160"/>
-			<target ref="id161"/>
-			<label kind="guard" x="-450" y="-2363">x==1</label>
-			<label kind="synchronisation" x="-484" y="-2363">U!</label>
-			<label kind="assignment" x="-450" y="-2346">SL=1</label>
-		</transition>
-		<transition id="id173">
+		<transition id="id179">
 			<source ref="id159"/>
-			<target ref="id160"/>
-			<label kind="synchronisation" x="-450" y="-2431">D!</label>
-			<label kind="assignment" x="-425" y="-2431">SL=0</label>
+			<target ref="id155"/>
+			<label kind="guard" x="-671" y="-2482">x==2</label>
+			<label kind="assignment" x="-671" y="-2456">x=0</label>
+			<nail x="-663" y="-2524"/>
+			<nail x="-459" y="-2558"/>
 		</transition>
-		<transition id="id174">
+		<transition id="id180">
+			<source ref="id158"/>
+			<target ref="id159"/>
+			<label kind="guard" x="-663" y="-2329">x==1</label>
+			<label kind="synchronisation" x="-697" y="-2329">U!</label>
+			<label kind="assignment" x="-663" y="-2312">SL=1</label>
+		</transition>
+		<transition id="id181">
 			<source ref="id157"/>
 			<target ref="id158"/>
-			<label kind="guard" x="-611" y="-2440">x==1</label>
-			<label kind="synchronisation" x="-637" y="-2440">U!</label>
-			<label kind="assignment" x="-603" y="-2422">SL=1</label>
+			<label kind="synchronisation" x="-535" y="-2286">D!</label>
+			<label kind="assignment" x="-510" y="-2286">SL=0</label>
 		</transition>
-		<transition id="id175">
-			<source ref="id156"/>
-			<target ref="id159"/>
-			<label kind="guard" x="-492" y="-2508">SL==1</label>
-		</transition>
-		<transition id="id176">
+		<transition id="id182">
 			<source ref="id156"/>
 			<target ref="id157"/>
-			<label kind="guard" x="-577" y="-2491">SL==0</label>
+			<label kind="guard" x="-425" y="-2380">SL==1</label>
 		</transition>
-		<transition id="id177">
+		<transition id="id183">
 			<source ref="id155"/>
 			<target ref="id156"/>
-			<label kind="synchronisation" x="-416" y="-2558">S1?</label>
-			<label kind="assignment" x="-467" y="-2541">bitsent=1</label>
+			<label kind="synchronisation" x="-425" y="-2533">S1?</label>
+			<label kind="assignment" x="-476" y="-2516">bitsent=1</label>
 		</transition>
-		<transition id="id178">
+		<transition id="id184">
 			<source ref="id154"/>
 			<target ref="id155"/>
 			<label kind="guard" x="-322" y="-2635">x==1</label>
 			<label kind="assignment" x="-322" y="-2618">x=0</label>
 		</transition>
-		<transition id="id179">
+		<transition id="id185">
 			<source ref="id153"/>
 			<target ref="id154"/>
 			<label kind="synchronisation" x="-322" y="-2703">U!</label>
 			<label kind="assignment" x="-297" y="-2712">x=0,
 SL=1</label>
 		</transition>
-		<transition id="id180">
+		<transition id="id186">
 			<source ref="id152"/>
 			<target ref="id153"/>
 			<label kind="synchronisation" x="-322" y="-2771">SC?</label>
@@ -937,40 +966,40 @@ SL=1</label>
 		<name x="5" y="5">Line</name>
 		<declaration>// Place local declarations here.
 </declaration>
-		<location id="id181" x="0" y="0">
+		<location id="id187" x="0" y="0">
 			<name x="-10" y="-34">L</name>
 		</location>
-		<location id="id182" x="255" y="-17">
+		<location id="id188" x="255" y="-17">
 			<name x="272" y="-51">H</name>
 		</location>
-		<location id="id183" x="161" y="-93">
+		<location id="id189" x="161" y="-93">
 			<urgent/>
 		</location>
-		<location id="id184" x="144" y="119">
+		<location id="id190" x="144" y="119">
 			<urgent/>
 		</location>
-		<init ref="id181"/>
-		<transition id="id185">
-			<source ref="id184"/>
-			<target ref="id181"/>
+		<init ref="id187"/>
+		<transition id="id191">
+			<source ref="id190"/>
+			<target ref="id187"/>
 			<label kind="synchronisation" x="34" y="51">LD!</label>
 		</transition>
-		<transition id="id186">
-			<source ref="id183"/>
-			<target ref="id182"/>
+		<transition id="id192">
+			<source ref="id189"/>
+			<target ref="id188"/>
 			<label kind="synchronisation" x="221" y="-68">LU!</label>
 		</transition>
-		<transition id="id187">
-			<source ref="id182"/>
-			<target ref="id184"/>
+		<transition id="id193">
+			<source ref="id188"/>
+			<target ref="id190"/>
 			<label kind="synchronisation" x="195" y="76">D?</label>
 			<label kind="assignment" x="246" y="59">LineUP=0</label>
 			<nail x="263" y="51"/>
 			<nail x="178" y="85"/>
 		</transition>
-		<transition id="id188">
-			<source ref="id181"/>
-			<target ref="id183"/>
+		<transition id="id194">
+			<source ref="id187"/>
+			<target ref="id189"/>
 			<label kind="synchronisation" x="42" y="-76">U?</label>
 			<label kind="assignment" x="34" y="-93">LineUP=1</label>
 			<nail x="34" y="-34"/>
@@ -995,11 +1024,15 @@ robustreceiver:=RobustReceiver();
 
 // system line,sender,receiverup,usersender,userreceiverup;
 
-// system line,sender,receiver,usersender,userreceiver;
+system line,sender,receiver,usersender,userreceiver;
 
 // system line,robustsender,robustreceiver,usersender,userreceiver;
 </system>
 	<queries>
 		<option key="--diagnostic" value="1"/>
+		<query>
+			<formula/>
+			<comment/>
+		</query>
 	</queries>
 </nta>
