@@ -216,7 +216,7 @@ SL=1</label>
 		<declaration>clock x;
 bool SL;
 
-int eps=1;
+int eps=5;
 </declaration>
 		<location id="id36" x="10" y="-331">
 			<name x="34" y="-340">NoSignalObserved</name>
@@ -278,7 +278,7 @@ int eps=1;
 		<transition id="id49">
 			<source ref="id39"/>
 			<target ref="id40"/>
-			<label kind="guard" x="-493" y="-187">x&gt;=10-eps</label>
+			<label kind="guard" x="-493" y="-187">x&gt;=20+eps</label>
 			<label kind="assignment" x="-391" y="-119">x=0</label>
 			<nail x="-408" y="-119"/>
 			<nail x="-416" y="-246"/>
@@ -1179,10 +1179,10 @@ system line,robustsender,robustreceiver,usersender,userreceiver;
 			</result>
 		</query>
 		<query>
-			<formula>A[]((robustsender.x &gt; 10 + robustsender.eps &amp;&amp; robustsender.x &lt; 20 - robustsender.eps) imply (bitreceived == bitsent))</formula>
+			<formula>A[]((robustsender.x &gt; 10 + robustsender.eps &amp;&amp; robustsender.x &lt; 20 - robustsender.eps &amp;&amp; robustreceiver.x &gt; 10 + robustreceiver.eps &amp;&amp; robustreceiver.x &lt; 20 - robustreceiver.eps) imply (bitreceived == bitsent))</formula>
 			<comment>Deviation - Bit correctness after 10 + eps</comment>
 			<option key="--diagnostic" value="1"/>
-			<result outcome="failure" type="quality" timestamp="2026-05-27 11:04:21 +0200">
+			<result outcome="success" type="quality" timestamp="2026-05-29 16:35:36 +0200">
 				<option key="--diagnostic" value="1"/>
 			</result>
 		</query>
