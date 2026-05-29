@@ -216,7 +216,7 @@ SL=1</label>
 		<declaration>clock x;
 bool SL;
 
-int eps=5;
+int eps=4;
 </declaration>
 		<location id="id36" x="10" y="-331">
 			<name x="34" y="-340">NoSignalObserved</name>
@@ -260,7 +260,7 @@ int eps=5;
 		<transition id="id46">
 			<source ref="id38"/>
 			<target ref="id44"/>
-			<label kind="guard" x="-144" y="-238">x&gt;=10-eps</label>
+			<label kind="guard" x="-144" y="-238">x&gt;=10-2*eps</label>
 			<label kind="synchronisation" x="-170" y="-229">LD?</label>
 		</transition>
 		<transition id="id47">
@@ -292,7 +292,7 @@ int eps=5;
 		<transition id="id51">
 			<source ref="id38"/>
 			<target ref="id41"/>
-			<label kind="guard" x="-365" y="-238">x&gt;=10-eps</label>
+			<label kind="guard" x="-365" y="-238">x&gt;=10-2*eps</label>
 			<label kind="synchronisation" x="-279" y="-230">LU?</label>
 		</transition>
 		<transition id="id52">
@@ -1182,7 +1182,7 @@ system line,robustsender,robustreceiver,usersender,userreceiver;
 			<formula>A[]((robustsender.x &gt; 10 + robustsender.eps &amp;&amp; robustsender.x &lt; 20 - robustsender.eps &amp;&amp; robustreceiver.x &gt; 10 + robustreceiver.eps &amp;&amp; robustreceiver.x &lt; 20 - robustreceiver.eps) imply (bitreceived == bitsent))</formula>
 			<comment>Deviation - Bit correctness after 10 + eps</comment>
 			<option key="--diagnostic" value="1"/>
-			<result outcome="success" type="quality" timestamp="2026-05-29 16:35:36 +0200">
+			<result outcome="success" type="quality" timestamp="2026-05-29 18:39:38 +0200">
 				<option key="--diagnostic" value="1"/>
 			</result>
 		</query>
